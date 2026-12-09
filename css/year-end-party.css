@@ -1,0 +1,276 @@
+/* ============================================================
+   MNG Summit — Year-End Party micro page
+   Self-contained design language (navy/orange), separate from
+   the main site's css/site.css on purpose — this page is a
+   one-off seasonal microsite, not part of the main brand system.
+   ============================================================ */
+
+@keyframes ye-fall {
+  from { transform: translateY(-10vh) translateX(0); }
+  to   { transform: translateY(110vh) translateX(30px); }
+}
+@keyframes ye-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+body.ye-body { background:#0B1A2E; margin:0; }
+.ye-page {
+  font-family:'Archivo',sans-serif;
+  color:#F5EFE4;
+  background:#0B1A2E;
+  min-height:100vh;
+}
+.ye-page a { color:#4DB1FF; text-decoration:none; }
+.ye-page a:hover { color:#F0793F; }
+
+/* ---------- header + hero share one flex shell so the art is
+   visible on first load with no scroll on phones ---------- */
+.ye-shell { display:flex; flex-direction:column; min-height:100vh; min-height:100svh; }
+
+.ye-header {
+  background:#0B1A2E; color:#F5EFE4; font-family:'Montserrat',sans-serif;
+  border-bottom:2px solid #F0793F; position:relative; z-index:6;
+}
+.ye-header-inner { max-width:1600px; margin:0 auto; padding:0 clamp(20px,7vw,140px); }
+.ye-header-top {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px 20px; padding:16px 0; border-bottom:1px solid #16304F;
+}
+.ye-header-brand { display:flex; align-items:center; gap:clamp(12px,3vw,24px); flex-wrap:wrap; min-width:0; }
+.ye-header-logo { display:block; height:clamp(38px,6vw,48px); width:auto; }
+.ye-header-divider { width:1px; height:24px; background:#1E3658; }
+.ye-header-badge {
+  font-weight:600; font-size:clamp(10px,1.6vw,12px); letter-spacing:clamp(0.1em,0.6vw,0.22em);
+  text-transform:uppercase; color:#9DB6D4;
+}
+.ye-header-badge b { color:#F5EFE4; font-weight:800; letter-spacing:0.08em; }
+.ye-header-search {
+  flex:0 0 44px; width:44px; height:44px; border-radius:50%; border:1px solid #1E3658;
+  color:#F5EFE4; display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.ye-nav {
+  display:flex; align-items:center; gap:clamp(18px,3vw,44px); flex-wrap:nowrap;
+  overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; white-space:nowrap;
+  padding:18px 0; font-weight:800; font-size:clamp(13px,1.1vw,15px); letter-spacing:0.1em; text-transform:uppercase;
+}
+.ye-nav::-webkit-scrollbar { display:none; }
+.ye-nav a { color:#4DB1FF; }
+.ye-nav a.is-active { color:#F0793F; }
+
+/* ---------- hero ---------- */
+.ye-hero { position:relative; flex:1 0 auto; display:flex; flex-direction:column; overflow:hidden; }
+.ye-hero-content {
+  position:relative; z-index:2; padding:clamp(28px,7vw,128px) clamp(20px,6vw,96px) 0;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:clamp(10px,2vw,18px); margin-top:auto;
+}
+.ye-greeting {
+  font-family:'Caveat',cursive; font-weight:700; font-size:clamp(52px,11vw,168px);
+  line-height:0.95; color:#F0793F; transform:rotate(-3deg); display:inline-block;
+}
+.ye-h1 {
+  margin:28px 0 0; font-family:'Bricolage Grotesque',sans-serif; font-weight:800;
+  font-size:clamp(34px,4.6vw,64px); line-height:1.15; letter-spacing:-0.03em;
+}
+.ye-strike { position:relative; display:inline-block; }
+.ye-strike-word { opacity:0.45; }
+.ye-strike-bar {
+  position:absolute; left:-4%; top:52%; width:108%; height:8px; background:#DC3F1B;
+  transform:rotate(-4deg); border-radius:4px;
+}
+.ye-strike-note {
+  position:absolute; left:0; right:0; top:-0.5em; text-align:center;
+  font-family:'Caveat',cursive; font-weight:700; font-size:0.8em; line-height:1;
+  color:#DC3F1B; transform:rotate(-4deg); white-space:nowrap;
+}
+.ye-dot-blue { color:#4DB1FF; }
+.ye-hero-meta {
+  display:flex; justify-content:center; align-items:center; gap:10px 14px; flex-wrap:wrap;
+  font-family:'Space Mono',monospace; font-size:14px; letter-spacing:0.16em; text-transform:uppercase; color:#9DB6D4;
+}
+.ye-hero-meta span.ye-nowrap { white-space:nowrap; }
+.ye-star { color:#F0793F; }
+.ye-pill-cta {
+  margin-top:8px; background:#DC3F1B; color:#F5EFE4; font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800; font-size:clamp(15px,4.2vw,19px); padding:16px clamp(22px,5vw,32px);
+  border-radius:999px; transform:rotate(-1.5deg); display:inline-block; max-width:100%;
+  box-sizing:border-box; text-align:center; line-height:1.25; white-space:nowrap; border:0; cursor:pointer;
+  font-family:'Bricolage Grotesque',sans-serif;
+}
+.ye-hero-art {
+  position:relative; z-index:1; display:block; width:86%; max-width:1500px;
+  align-self:center; height:auto; margin-top:auto; padding-top:24px;
+}
+
+/* ---------- marquee ---------- */
+.ye-marquee {
+  background:#F0793F; color:#0B1A2E; padding:14px 0; overflow:hidden;
+  transform:rotate(-1.2deg); margin:-10px -20px 0; position:relative; z-index:3;
+}
+.ye-marquee-track { display:flex; width:max-content; animation:ye-marquee 36s linear infinite; }
+.ye-marquee-set { display:flex; align-items:center; gap:24px; padding-right:24px; }
+.ye-marquee-word { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:24px; white-space:nowrap; }
+.ye-marquee-sep { font-size:20px; }
+
+/* ---------- shared section header (room / tarot / drinks / rsvp / night) ---------- */
+.ye-section { position:relative; overflow:hidden; background:#0B1A2E; padding:clamp(56px,7vw,96px) clamp(20px,6vw,96px) clamp(88px,9vw,136px); }
+.ye-section-head { display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
+.ye-eyebrow { font-family:'Space Mono',monospace; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; color:#9DB6D4; }
+.ye-h2 { margin:0; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(36px,4.6vw,64px); line-height:1.05; letter-spacing:-0.02em; text-wrap:balance; }
+.ye-note { font-family:'Caveat',cursive; font-weight:700; font-size:28px; color:#F0793F; transform:rotate(-2deg); display:inline-block; margin-top:6px; }
+.ye-snow { position:absolute; inset:0; pointer-events:none; z-index:1; }
+.ye-flake { position:absolute; top:0; border-radius:50%; background:#F5EFE4; animation:ye-fall linear infinite; }
+
+/* ---------- run of show (hidden by default; kept in code per spec) ---------- */
+.ye-run { display:none; }
+.ye-run-body { max-width:980px; margin:0 auto; position:relative; z-index:2; }
+.ye-run-list { display:flex; flex-direction:column; margin-top:48px; border-bottom:1px solid #1E3658; }
+.ye-run-row { display:grid; grid-template-columns:clamp(34px,9vw,96px) minmax(0,1fr); gap:clamp(12px,3vw,40px); padding:clamp(20px,4vw,28px) 0; border-top:1px solid #1E3658; }
+.ye-run-num { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(24px,5.5vw,60px); line-height:0.9; }
+.ye-run-num--orange { color:#F0793F; }
+.ye-run-num--blue { color:#4DB1FF; }
+.ye-run-text { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.ye-run-name { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(22px,2.2vw,28px); line-height:1.15; color:#F5EFE4; }
+.ye-run-desc { font-size:16px; line-height:1.55; color:#9DB6D4; }
+.ye-run-tags { font-family:'Space Mono',monospace; font-size:13px; line-height:1.8; letter-spacing:0.04em; color:#F5EFE4; }
+
+/* ---------- venue photo band ---------- */
+.ye-venue { position:relative; width:100%; aspect-ratio:21/9; min-height:320px; overflow:hidden; }
+.ye-venue img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 55%; }
+.ye-venue-tint { position:absolute; inset:0; background:rgba(11,26,46,0.35); pointer-events:none; }
+.ye-venue-grad-top { position:absolute; inset:0 0 auto 0; height:65%; background:linear-gradient(180deg,#0B1A2E 0%,rgba(11,26,46,.85) 25%,rgba(11,26,46,.4) 60%,rgba(11,26,46,0) 100%); pointer-events:none; }
+.ye-venue-grad-bottom { position:absolute; inset:auto 0 0 0; height:65%; background:linear-gradient(0deg,#0B1A2E 0%,rgba(11,26,46,.85) 25%,rgba(11,26,46,.4) 60%,rgba(11,26,46,0) 100%); pointer-events:none; }
+.ye-venue-caption { position:absolute; left:clamp(20px,6vw,96px); bottom:clamp(20px,3vw,40px); display:flex; flex-direction:column; gap:6px; }
+.ye-venue-caption-label { font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.22em; text-transform:uppercase; color:#F5EFE4; }
+.ye-venue-caption-name { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(32px,4.4vw,60px); line-height:1; color:#F5EFE4; }
+
+/* ---------- pick your corner ---------- */
+.ye-room-body { max-width:1240px; margin:0 auto; position:relative; z-index:2; }
+.ye-room-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); column-gap:clamp(28px,4vw,56px); margin-top:56px; }
+.ye-room-item { display:flex; flex-direction:column; gap:8px; padding:26px 0; border-top:1px solid #2C4A70; }
+.ye-room-item-head { display:flex; align-items:baseline; gap:14px; }
+.ye-room-num { font-family:'Space Mono',monospace; font-size:13px; }
+.ye-room-num--orange { color:#F0793F; }
+.ye-room-num--blue { color:#4DB1FF; }
+.ye-room-title { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:24px; color:#F5EFE4; }
+.ye-room-desc { font-size:16px; line-height:1.55; color:#9DB6D4; padding-left:34px; }
+.ye-room-note { font-family:'Caveat',cursive; font-weight:700; font-size:24px; padding-left:34px; transform:rotate(-1.5deg); transform-origin:left center; display:inline-block; }
+.ye-room-note--orange { color:#F0793F; }
+.ye-room-note--blue { color:#4DB1FF; }
+
+/* ---------- tarot ---------- */
+.ye-tarot-body { position:relative; z-index:2; max-width:1100px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; }
+.ye-tarot-cards { display:flex; justify-content:center; gap:clamp(8px,3vw,32px); flex-wrap:nowrap; margin-top:36px; width:100%; }
+.ye-tarot-card {
+  width:clamp(96px,28vw,220px); flex:0 1 auto; min-width:0; aspect-ratio:2/3; border-radius:clamp(12px,2vw,18px);
+  border:3px solid #4DB1FF; cursor:pointer; padding:clamp(8px,2.4vw,18px); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:12px; background:#0B1A2E; color:#4DB1FF;
+  transition:transform .3s, background .3s, color .3s; box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  font-family:inherit;
+}
+.ye-tarot-card.is-flipped { background:#F5EFE4; color:#16130F; transform:rotate(0deg) !important; }
+.ye-tarot-card-top { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(36px,9vw,64px); line-height:1; }
+.ye-tarot-card.is-flipped .ye-tarot-card-top { font-size:clamp(11px,2.6vw,16px); }
+.ye-tarot-card-text { font-family:'Caveat',cursive; font-weight:700; font-size:clamp(14px,3.6vw,22px); line-height:1.1; }
+.ye-shuffle {
+  margin-top:28px; background:transparent; border:2px solid #9DB6D4; color:#F5EFE4;
+  font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.14em; text-transform:uppercase;
+  padding:12px 22px; border-radius:999px; cursor:pointer;
+}
+.ye-shuffle:hover { border-color:#4DB1FF; color:#4DB1FF; }
+
+/* ---------- drink menu ---------- */
+.ye-drinks-body { position:relative; z-index:2; max-width:1080px; margin:0 auto; }
+.ye-drinks-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,4vw,56px); margin-top:clamp(36px,5vw,56px); }
+.ye-drink { display:flex; flex-direction:column; align-items:center; text-align:center; gap:clamp(8px,2vw,16px); min-width:0; }
+.ye-drink-ornament { width:min(86%,260px); display:flex; flex-direction:column; align-items:center; }
+.ye-drink-string { display:block; width:1px; height:clamp(18px,4vw,44px); background:#4DB1FF; }
+.ye-drink-ring { display:block; width:14px; height:14px; border:2px solid #9DB6D4; border-radius:50%; margin-top:-2px; }
+.ye-drink-cap { display:block; width:22%; height:16px; margin-top:-3px; background:linear-gradient(90deg,#7F93B2,#D8E2EF 45%,#7F93B2); border-radius:4px 4px 2px 2px; }
+.ye-drink-photo { width:100%; aspect-ratio:1; border-radius:50%; overflow:hidden; margin-top:-2px; box-shadow:0 20px 50px rgba(77,177,255,0.18); }
+.ye-drink-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.ye-drink-label { font-family:'Space Mono',monospace; font-size:clamp(9px,2.2vw,12px); letter-spacing:clamp(0.08em,0.6vw,0.24em); text-transform:uppercase; color:#9DB6D4; margin-top:8px; }
+.ye-drink-name { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(15px,3.6vw,26px); line-height:1.1; color:#F5EFE4; }
+.ye-drink-rule { display:block; width:28px; height:1px; background:#4DB1FF; }
+.ye-drink-ingredients { font-size:clamp(11px,2.8vw,15px); line-height:1.5; color:#9DB6D4; letter-spacing:0.02em; }
+
+/* ---------- tickets / rsvp ---------- */
+.ye-rsvp-body { max-width:1120px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+.ye-rsvp-lead { font-size:17px; line-height:1.5; color:#9DB6D4; max-width:44ch; }
+.ye-tickets { display:flex; flex-wrap:nowrap; justify-content:center; align-items:flex-start; gap:clamp(14px,5vw,72px); margin-top:clamp(36px,5vw,52px); width:100%; }
+.ye-ticket-col { display:flex; flex-direction:column; align-items:center; gap:clamp(12px,3vw,22px); width:clamp(130px,42vw,300px); min-width:0; }
+.ye-ticket-col--locked { margin-top:clamp(12px,3vw,28px); }
+.ye-ticket {
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between; width:100%;
+  aspect-ratio:2/3; box-sizing:border-box; padding:clamp(12px,3vw,22px) clamp(8px,2.4vw,18px);
+  border-radius:clamp(12px,2vw,18px); box-shadow:0 30px 60px rgba(0,0,0,0.45); transition:transform .35s;
+}
+.ye-ticket--active {
+  background:#F5EFE4; color:#0B1A2E;
+  box-shadow:inset 0 0 0 8px #F5EFE4, inset 0 0 0 9px #D8CBB0, 0 30px 60px rgba(0,0,0,0.45);
+  transform:rotate(-4deg); cursor:pointer; border:0; font-family:inherit;
+}
+.ye-ticket--active:hover { transform:rotate(0deg) translateY(-10px) scale(1.02); }
+.ye-ticket--locked { background-color:#13284A; background-image:radial-gradient(rgba(157,182,212,0.35) 1.2px, transparent 1.8px); background-size:18px 18px; color:#9DB6D4; transform:rotate(5deg); cursor:not-allowed; }
+.ye-ticket-roman { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(18px,4vw,28px); line-height:1; }
+.ye-ticket--active .ye-ticket-roman { color:#F0793F; }
+.ye-ticket-mid { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.ye-ticket--locked .ye-ticket-mid { gap:clamp(4px,1.5vw,10px); background:#13284A; padding:clamp(8px,2vw,16px) clamp(8px,2.4vw,18px); border-radius:14px; }
+.ye-ticket-icon { line-height:1; }
+.ye-ticket-icon--sun { font-size:clamp(34px,8vw,64px); color:#F0793F; }
+.ye-ticket-icon--moon { font-size:clamp(32px,7.5vw,60px); color:#4DB1FF; }
+.ye-ticket-price { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(34px,8.5vw,64px); line-height:1; letter-spacing:-0.02em; }
+.ye-ticket-note { font-family:'Caveat',cursive; font-weight:700; font-size:clamp(16px,3.6vw,24px); transform:rotate(-3deg); }
+.ye-ticket-note--early { color:#DC3F1B; }
+.ye-ticket-note--locked { color:#F5EFE4; font-size:clamp(16px,3.6vw,26px); }
+.ye-ticket-label { font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(10px,2.4vw,13px); letter-spacing:clamp(0.1em,0.8vw,0.24em); text-transform:uppercase; text-align:center; }
+.ye-ticket--locked .ye-ticket-label { font-size:clamp(9px,2.2vw,12px); letter-spacing:clamp(0.06em,0.6vw,0.2em); background:#13284A; padding:4px 6px; }
+.ye-ticket-caption { display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+.ye-ticket-caption-main { font-size:clamp(13px,3.2vw,16px); line-height:1.45; }
+.ye-ticket-caption-main--light { color:#F5EFE4; }
+.ye-ticket-caption-main--mist { color:#9DB6D4; }
+.ye-ticket-caption-sub { font-family:'Space Mono',monospace; font-size:clamp(9px,2.2vw,12px); letter-spacing:0.1em; text-transform:uppercase; color:#9DB6D4; }
+.ye-ticket-caption-sub--muted { color:#6F87A8; }
+.ye-ticket-cta { background:#DC3F1B; color:#F5EFE4; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(14px,3.4vw,17px); padding:clamp(10px,2.6vw,14px) clamp(16px,4vw,28px); border-radius:999px; white-space:nowrap; border:0; cursor:pointer; }
+.ye-sign-off { font-family:'Caveat',cursive; font-weight:700; font-size:30px; color:#F0793F; transform:rotate(-3deg); display:inline-block; margin-top:36px; }
+
+/* ---------- footer strip (kept for when JS hasn't swapped in the real .l-footer yet) ---------- */
+.ye-footer-fallback {
+  border-top:1px solid #16304F; padding:24px clamp(20px,6vw,96px); display:flex; justify-content:space-between;
+  gap:16px; flex-wrap:wrap; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em;
+  text-transform:uppercase; color:#9DB6D4;
+}
+.ye-footer-fallback a { color:#F5EFE4; }
+
+/* ---------- ticket modal ---------- */
+.ye-modal-overlay {
+  position:fixed; inset:0; z-index:50; background:rgba(6,16,28,0.78); backdrop-filter:blur(6px);
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.ye-modal-overlay.is-open { display:flex; }
+.ye-modal-panel {
+  position:relative; width:min(560px,100%); height:min(820px,92vh); background:#FFFFFF; border-radius:20px;
+  overflow:hidden; box-shadow:0 40px 80px rgba(0,0,0,0.5); display:flex; flex-direction:column;
+}
+.ye-modal-panel iframe { width:100%; flex:1 1 auto; min-height:0; border:0; display:block; }
+.ye-modal-close {
+  position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:50%; border:none;
+  background:#0B1A2E; color:#F5EFE4; font-size:20px; line-height:1; cursor:pointer;
+}
+.ye-modal-fallback {
+  flex:0 0 auto; padding:10px 20px; background:#0B1A2E; color:#F5EFE4;
+  font-family:'Space Mono',monospace; font-size:12px; text-align:center;
+}
+.ye-modal-fallback a { color:#4DB1FF; font-weight:700; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ye-flake { display:none; }
+  .ye-marquee-track { animation:none; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:720px) {
+  .ye-drinks-grid { gap:10px; }
+}
