@@ -71,7 +71,7 @@ body.ye-body { background:#0B1A2E; margin:0; }
 }
 .ye-h1 {
   margin:28px 0 0; font-family:'Bricolage Grotesque',sans-serif; font-weight:800;
-  font-size:clamp(34px,4.6vw,64px); line-height:1.15; letter-spacing:-0.03em;
+  font-size:clamp(34px,4.6vw,64px); line-height:1.15; letter-spacing:-0.03em; text-transform:none;
 }
 .ye-strike { position:relative; display:inline-block; }
 .ye-strike-word { opacity:0.45; }
@@ -117,7 +117,7 @@ body.ye-body { background:#0B1A2E; margin:0; }
 .ye-section { position:relative; overflow:hidden; background:#0B1A2E; padding:clamp(56px,7vw,96px) clamp(20px,6vw,96px) clamp(88px,9vw,136px); }
 .ye-section-head { display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
 .ye-eyebrow { font-family:'Space Mono',monospace; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; color:#9DB6D4; }
-.ye-h2 { margin:0; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(36px,4.6vw,64px); line-height:1.05; letter-spacing:-0.02em; text-wrap:balance; }
+.ye-h2 { margin:0; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(36px,4.6vw,64px); line-height:1.05; letter-spacing:-0.02em; text-wrap:balance; text-transform:none; }
 .ye-note { font-family:'Caveat',cursive; font-weight:700; font-size:28px; color:#F0793F; transform:rotate(-2deg); display:inline-block; margin-top:6px; }
 .ye-snow { position:absolute; inset:0; pointer-events:none; z-index:1; }
 .ye-flake { position:absolute; top:0; border-radius:50%; background:#F5EFE4; animation:ye-fall linear infinite; }
