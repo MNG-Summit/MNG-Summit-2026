@@ -1,4 +1,4 @@
-// MNG Summit · Year-End Party micro page — snow, tarot, ticket modal, tier swap
+// MNG Summit · Year-End Party micro page — snow, tarot, ticket modal
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -96,35 +96,4 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) closeTickets();
   });
-
-  // ---------- ticket tier swap on Dec 19, 2026 ----------
-  var SWAP_AT = new Date('2026-12-19T00:00:00-05:00').getTime();
-  if (Date.now() >= SWAP_AT) {
-    var active = document.querySelector('.ye-ticket--active');
-    var locked = document.querySelector('.ye-ticket--locked');
-    if (active && locked) {
-      var activeCol = active.closest('.ye-ticket-col');
-      var lockedCol = locked.closest('.ye-ticket-col');
-      if (activeCol) activeCol.outerHTML = '<div class="ye-ticket-col ye-ticket-col--locked">'
-        + '<div class="ye-ticket ye-ticket--locked"><span class="ye-ticket-roman">I</span>'
-        + '<div class="ye-ticket-mid"><span class="ye-ticket-icon ye-ticket-icon--sun" style="color:#6F87A8;">☀</span>'
-        + '<span class="ye-ticket-note ye-ticket-note--locked">sold out</span></div>'
-        + '<span class="ye-ticket-label">Come on</span></div>'
-        + '<div class="ye-ticket-caption"><span class="ye-ticket-caption-main ye-ticket-caption-main--mist">Early bird is gone.</span>'
-        + '<span class="ye-ticket-caption-sub ye-ticket-caption-sub--muted">Closed Dec 18</span></div></div>';
-      if (lockedCol) lockedCol.outerHTML = '<div class="ye-ticket-col">'
-        + '<a href="#rsvp" data-ye-open-tickets class="ye-ticket ye-ticket--active">'
-        + '<span class="ye-ticket-roman">II</span>'
-        + '<div class="ye-ticket-mid"><span class="ye-ticket-icon ye-ticket-icon--moon">☾</span>'
-        + '<span class="ye-ticket-price">$111.11</span></div>'
-        + '<span class="ye-ticket-label">It’s not procrastination</span></a>'
-        + '<div class="ye-ticket-caption"><span class="ye-ticket-caption-main ye-ticket-caption-main--light">You waited. The universe delivered. Welcome!</span>'
-        + '<span class="ye-ticket-caption-sub">On sale now</span></div>'
-        + '<a href="#rsvp" data-ye-open-tickets class="ye-ticket-cta">Get a spot →</a></div>';
-      // re-wire the newly-inserted opener
-      document.querySelectorAll('[data-ye-open-tickets]').forEach(function (el) {
-        el.addEventListener('click', openTickets);
-      });
-    }
-  }
 })();
