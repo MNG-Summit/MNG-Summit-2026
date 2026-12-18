@@ -26,6 +26,25 @@
     fillSnow(el, parseInt(el.getAttribute('data-count'), 10) || 40);
   });
 
+  // ---------- mobile burger menu ----------
+  var yeHeader = document.querySelector('.ye-header');
+  var headerToggle = document.querySelector('.ye-header-toggle');
+  if (yeHeader && headerToggle) {
+    var closeMenu = function () {
+      yeHeader.classList.remove('is-open');
+      headerToggle.textContent = '≡';
+      headerToggle.setAttribute('aria-expanded', 'false');
+    };
+    headerToggle.addEventListener('click', function () {
+      var open = yeHeader.classList.toggle('is-open');
+      headerToggle.textContent = open ? '×' : '≡';
+      headerToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    yeHeader.querySelectorAll('.ye-nav a').forEach(function (a) {
+      a.addEventListener('click', closeMenu);
+    });
+  }
+
   // ---------- ticket modal ----------
   var overlay = document.getElementById('ye-ticket-modal');
   var openers = document.querySelectorAll('[data-ye-open-tickets]');

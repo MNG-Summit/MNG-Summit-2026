@@ -45,9 +45,15 @@ body.ye-body { background:#0B1A2E; margin:0; }
   text-transform:uppercase; color:#9DB6D4;
 }
 .ye-header-badge b { color:#F5EFE4; font-weight:800; letter-spacing:0.08em; }
+.ye-header-right { display:flex; align-items:center; gap:10px; }
 .ye-page a.ye-header-search {
   flex:0 0 44px; width:44px; height:44px; border-radius:50%; border:1px solid #1E3658;
   color:#F5EFE4; display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.ye-header-toggle {
+  display:none; flex:0 0 44px; width:44px; height:44px; border-radius:50%; border:1px solid #1E3658;
+  background:transparent; color:#F5EFE4; font-size:16px; font-weight:800; cursor:pointer;
+  align-items:center; justify-content:center; font-family:inherit;
 }
 .ye-nav {
   display:flex; align-items:center; gap:clamp(18px,3vw,44px); flex-wrap:nowrap;
@@ -274,4 +280,17 @@ body.ye-body { background:#0B1A2E; margin:0; }
 /* ---------- responsive ---------- */
 @media (max-width:720px) {
   .ye-drinks-grid { gap:10px; }
+
+  /* Burger menu replaces the horizontal-scroll nav row on mobile */
+  .ye-header-toggle { display:flex; }
+  .ye-nav { display:none; }
+  .ye-header.is-open .ye-nav {
+    display:flex !important; flex-direction:column; align-items:stretch;
+    position:fixed; top:64px; left:0; right:0; z-index:50;
+    background:#0B1A2E; padding:12px clamp(20px,6vw,96px) 28px;
+    gap:0; border-top:1px solid #16304F; box-shadow:0 12px 32px rgba(0,0,0,.5);
+    height:auto; max-height:calc(100vh - 64px); overflow:auto; white-space:normal;
+  }
+  .ye-header.is-open .ye-nav a { padding:14px 0; border-bottom:1px solid #16304F; width:100%; }
+  .ye-header.is-open .ye-nav a:last-child { border-bottom:0; }
 }
