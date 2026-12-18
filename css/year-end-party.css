@@ -283,6 +283,7 @@ body.ye-body { background:#0B1A2E; margin:0; }
 
   /* Burger menu replaces the horizontal-scroll nav row on mobile */
   .ye-header-toggle { display:flex; }
+  .ye-header-badge, .ye-header-divider { display:none; }
   .ye-nav { display:none; }
   .ye-header.is-open .ye-nav {
     display:flex !important; flex-direction:column; align-items:stretch;
