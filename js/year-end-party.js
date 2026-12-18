@@ -7,17 +7,28 @@
     if (!container || reduceMotion) return;
     var frag = document.createDocumentFragment();
     for (var i = 0; i < count; i++) {
-      var size = 2 + Math.random() * 5;
       var flake = document.createElement('span');
       flake.className = 'ye-flake';
       flake.style.left = (Math.random() * 100) + '%';
-      flake.style.width = size + 'px';
-      flake.style.height = size + 'px';
       flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
       var dur = (9 + Math.random() * 14).toFixed(2);
       var delay = (-Math.random() * 20).toFixed(2);
       flake.style.animationDuration = dur + 's';
       flake.style.animationDelay = delay + 's';
+      if (Math.random() < 0.2) {
+        // a handful render as an actual snowflake glyph for a touch more detail
+        var glyphSize = 10 + Math.random() * 8;
+        flake.textContent = '❄';
+        flake.style.background = 'transparent';
+        flake.style.fontSize = glyphSize + 'px';
+        flake.style.lineHeight = '1';
+        flake.style.color = '#F5EFE4';
+        flake.style.transform = 'rotate(' + Math.round(Math.random() * 60 - 30) + 'deg)';
+      } else {
+        var dotSize = 2 + Math.random() * 5;
+        flake.style.width = dotSize + 'px';
+        flake.style.height = dotSize + 'px';
+      }
       frag.appendChild(flake);
     }
     container.appendChild(frag);
