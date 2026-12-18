@@ -1,4 +1,4 @@
-// MNG Summit · Year-End Party micro page — snow, tarot, ticket modal
+// MNG Summit · Year-End Party micro page — snow, ticket modal
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,53 +25,6 @@
   document.querySelectorAll('.ye-snow').forEach(function (el) {
     fillSnow(el, parseInt(el.getAttribute('data-count'), 10) || 40);
   });
-
-  // ---------- tarot ----------
-  var FORTUNES = [
-    'A raise, and someone finally says your name right.',
-    'More buuz, fewer deadlines.',
-    'Someone you meet tonight becomes your 2027 roommate.',
-    'You go home for Tsagaan Sar. Your aunt says you look thin.',
-    'You win the raffle. Statistically, maybe.',
-    'A new city, a new job, the same group chat.',
-    'You finally learn to cook khuushuur like mom.',
-    'Your LinkedIn post goes viral. In Ulaanbaatar.'
-  ];
-  var SYMBOLS = ['✶', '☾', '❄']; // ✶ ☾ ❄
-
-  function shuffleFortunes() {
-    return FORTUNES.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 3);
-  }
-
-  var tarotCards = Array.prototype.slice.call(document.querySelectorAll('.ye-tarot-card'));
-  var deck = shuffleFortunes();
-
-  function paintCard(card, i) {
-    var top = card.querySelector('.ye-tarot-card-top');
-    var text = card.querySelector('.ye-tarot-card-text');
-    var flipped = card.classList.contains('is-flipped');
-    top.textContent = flipped ? 'Your 2027' : SYMBOLS[i];
-    text.textContent = flipped ? deck[i] : 'tap to reveal';
-  }
-
-  tarotCards.forEach(function (card, i) {
-    paintCard(card, i);
-    card.addEventListener('click', function () {
-      card.classList.toggle('is-flipped');
-      paintCard(card, i);
-    });
-  });
-
-  var shuffleBtn = document.querySelector('.ye-shuffle');
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener('click', function () {
-      deck = shuffleFortunes();
-      tarotCards.forEach(function (card, i) {
-        card.classList.remove('is-flipped');
-        paintCard(card, i);
-      });
-    });
-  }
 
   // ---------- ticket modal ----------
   var overlay = document.getElementById('ye-ticket-modal');
