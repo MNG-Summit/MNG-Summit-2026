@@ -105,10 +105,6 @@ body.ye-body { background:#0B1A2E; margin:0; overflow-x:hidden; max-width:100vw;
   box-sizing:border-box; text-align:center; line-height:1.25; white-space:nowrap; border:0; cursor:pointer;
   font-family:'Bricolage Grotesque',sans-serif;
 }
-.ye-venmo-note {
-  margin-top:4px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.04em;
-  color:#9DB6D4;
-}
 .ye-hero-art {
   position:relative; z-index:1; display:block; width:86%; max-width:1500px;
   align-self:center; height:auto; margin-top:auto; padding-top:24px;
