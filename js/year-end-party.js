@@ -1,4 +1,4 @@
-// MNG Summit · Year-End Party micro page — snow, ticket modal
+// MNG Summit · Year-End Party micro page — snow, mobile menu
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -55,28 +55,4 @@
       a.addEventListener('click', closeMenu);
     });
   }
-
-  // ---------- ticket modal ----------
-  var overlay = document.getElementById('ye-ticket-modal');
-  var openers = document.querySelectorAll('[data-ye-open-tickets]');
-  var closers = overlay ? overlay.querySelectorAll('[data-ye-close-tickets]') : [];
-
-  function openTickets(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    if (overlay) overlay.classList.add('is-open');
-  }
-  function closeTickets() {
-    if (overlay) overlay.classList.remove('is-open');
-  }
-
-  openers.forEach(function (el) { el.addEventListener('click', openTickets); });
-  closers.forEach(function (el) { el.addEventListener('click', closeTickets); });
-  if (overlay) {
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) closeTickets();
-    });
-  }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) closeTickets();
-  });
 })();
